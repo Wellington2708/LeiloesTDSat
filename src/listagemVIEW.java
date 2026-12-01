@@ -1,6 +1,6 @@
 
 import java.util.ArrayList;
-import javax.swing.JOptionPan;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /*
@@ -137,12 +137,21 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        try {
+            int id = Integer.parseInt(id_produto_venda.getText().trim());
+            ProdutosDAO produtosdao = new ProdutosDAO();
+            boolean ok = produtosdao.venderProduto(id);
+
+            if (ok) {
+                JOptionPane.showMessageDialog(null, "Produto marcado como Vendido!");
+                id_produto_venda.setText("");
+                listarProdutos();
+            } else {
+                JOptionPane.showMessageDialog(null, "ID não encontrado.");
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Digite um ID numérico válido.");
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
